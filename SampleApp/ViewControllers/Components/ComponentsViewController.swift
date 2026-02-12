@@ -24,6 +24,13 @@ class ComponentsViewController: UIViewController,
         setupLayout()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("Components")
+    // }
+
     // MARK: - Layout
 
     private func setupLayout() {
@@ -352,17 +359,33 @@ class ComponentsViewController: UIViewController,
 
     @objc private func notificationsSwitchToggled(_ sender: UISwitch) {
         print("Notifications toggled: \(sender.isOn)")
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log notification toggle with current state
+        // UXCam.logEvent("notifications_toggled", withProperties: ["enabled": sender.isOn])
     }
 
     @objc private func sliderValueChanged(_ sender: UISlider) {
         sliderValueLabel.text = String(Int(sender.value))
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log slider value change
+        // UXCam.logEvent("slider_changed", withProperties: ["value": Int(sender.value)])
     }
 
     @objc private func stepperValueChanged(_ sender: UIStepper) {
         stepperValueLabel.text = String(Int(sender.value))
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log stepper value change
+        // UXCam.logEvent("stepper_changed", withProperties: ["value": Int(sender.value)])
     }
 
     @objc private func showAlertTapped() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log alert display event
+        // UXCam.logEvent("show_alert_tapped")
+
         let alert = UIAlertController(title: "Alert", message: "This is a sample alert with two actions.", preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default))
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))

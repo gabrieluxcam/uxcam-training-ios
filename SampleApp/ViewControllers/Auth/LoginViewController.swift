@@ -66,12 +66,27 @@ class LoginViewController: UIViewController {
         view.backgroundColor = .white
         setupLayout()
 
+        // MARK: - UXCam Sensitive Data Occlusion
+        // WHY HERE: Occlusion must happen after views are created (setupLayout) but before they
+        // appear on screen. viewDidLoad is the ideal place — the view hierarchy exists but hasn't
+        // been rendered yet. Note: isSecureTextEntry fields get auto-protection, but explicit
+        // occlusion is defense-in-depth.
+        // TODO: Occlude the password field
+        // UXCam.occludeSensitiveView(passwordField)
+
         // Prepare elements for entrance animation
         for element in animatableElements {
             element.alpha = 0
             element.transform = CGAffineTransform(translationX: 0, y: 20)
         }
     }
+
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("Login")
+    // }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -142,10 +157,31 @@ class LoginViewController: UIViewController {
 
         UserDefaults.standard.set(true, forKey: "isLoggedIn")
         print("User signed in")
+
+        // MARK: - UXCam User Identity
+        // WHY HERE: Setting user identity at login links this session (and all future sessions)
+        // to a specific user. This is critical for support workflows — when a user reports an
+        // issue, you can search by their email to find the exact session replay.
+        // TODO: Set user identity after successful login
+        // UXCam.setUserIdentity(email)
+        // TODO: Set user properties to segment users in the dashboard
+        // UXCam.setUserProperty("login_method", value: "email")
+
+        // MARK: - UXCam Custom Event
+        // WHY HERE: Custom events mark specific user actions in the session timeline.
+        // They appear as flags in the session replay, making it easy to jump to key moments.
+        // Use snake_case for consistency across your analytics pipeline.
+        // TODO: Log sign-in event
+        // UXCam.logEvent("sign_in", withProperties: ["method": "email"])
+
         onLoginSuccess?()
     }
 
     @objc private func createAccountTapped() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log create account navigation event
+        // UXCam.logEvent("create_account_tapped")
+
         let signUpVC = SignUpViewController()
         signUpVC.onSignUpSuccess = { [weak self] in
             self?.onLoginSuccess?()

@@ -137,9 +137,30 @@ class CheckoutViewController: UIViewController {
         setupLayout()
         showPaymentMethod(index: 0)
 
+        // MARK: - UXCam Sensitive Data Occlusion
+        // WHY HERE: Checkout fields contain PCI-DSS sensitive data (card number, CVV, expiry).
+        // These MUST be explicitly occluded — unlike password fields which have isSecureTextEntry,
+        // regular text fields have no automatic protection.
+        // TODO: Occlude all checkout form fields
+        // UXCam.occludeSensitiveView(cardNumberField)
+        // UXCam.occludeSensitiveView(expiryField)
+        // UXCam.occludeSensitiveView(cvvField)
+        // UXCam.occludeSensitiveView(nameField)
+        // UXCam.occludeSensitiveView(streetField)
+        // UXCam.occludeSensitiveView(cityField)
+        // UXCam.occludeSensitiveView(zipField)
+        // UXCam.occludeSensitiveView(countryField)
+
         // Parallax slide: checkout content slides in from the right
         scrollView.hero.modifiers = [.fade, .translate(x: 30)]
     }
+
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("Checkout")
+    // }
 
     // MARK: - Layout
 
@@ -270,6 +291,12 @@ class CheckoutViewController: UIViewController {
     // MARK: - Payment Method Switching
 
     @objc private func paymentMethodChanged() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log payment method change
+        // let methods = ["credit_card", "paypal", "apple_pay"]
+        // let method = methods[paymentSegment.selectedSegmentIndex]
+        // UXCam.logEvent("payment_method_changed", withProperties: ["method": method])
+
         // Cross-dissolve transition when switching payment methods
         UIView.transition(
             with: paymentContainer,
@@ -328,6 +355,16 @@ class CheckoutViewController: UIViewController {
         let total = subtotal + shipping + tax
 
         print(String(format: "Order placed! Total: $%.2f", total))
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log order placed event — this is a key conversion event
+        // let methods = ["credit_card", "paypal", "apple_pay"]
+        // let method = methods[paymentSegment.selectedSegmentIndex]
+        // UXCam.logEvent("order_placed", withProperties: [
+        //     "total": total,
+        //     "payment_method": method,
+        //     "item_count": CartManager.shared.itemCount
+        // ])
 
         showSuccessOverlay()
     }
@@ -422,6 +459,10 @@ class CheckoutViewController: UIViewController {
     }
 
     @objc private func continueShoppingTapped() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log continue shopping after order
+        // UXCam.logEvent("continue_shopping")
+
         CartManager.shared.clearCart()
         navigationController?.setNavigationBarHidden(false, animated: false)
         navigationController?.popToRootViewController(animated: false)

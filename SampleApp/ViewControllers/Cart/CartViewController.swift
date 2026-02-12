@@ -85,6 +85,11 @@ class CartViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+
+        // MARK: - UXCam Screen Tagging
+        // TODO: Tag screen name — Cart already has viewWillAppear, so add it inline
+        // UXCam.tagScreenName("Cart")
+
         reloadCart()
     }
 
@@ -199,10 +204,21 @@ class CartViewController: UIViewController {
     // MARK: - Actions
 
     @objc private func startShoppingTapped() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log start shopping event from empty cart
+        // UXCam.logEvent("start_shopping")
+
         tabBarController?.selectedIndex = 0
     }
 
     @objc private func checkoutTapped() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log checkout started event with cart summary
+        // UXCam.logEvent("checkout_started", withProperties: [
+        //     "item_count": CartManager.shared.itemCount,
+        //     "subtotal": CartManager.shared.subtotal
+        // ])
+
         // Parallax slide: cart slides out left, checkout slides in from right
         tableView.hero.modifiers = [.fade, .translate(x: -30)]
         bottomBar.hero.modifiers = [.fade, .translate(x: -30)]
@@ -280,6 +296,14 @@ extension CartViewController: UITableViewDelegate {
         forRowAt indexPath: IndexPath
     ) {
         if editingStyle == .delete {
+            // MARK: - UXCam Custom Event
+            // TODO: Log cart item removal — capture details before removing
+            // let item = CartManager.shared.items[indexPath.row]
+            // UXCam.logEvent("cart_item_removed", withProperties: [
+            //     "product_name": item.product.name,
+            //     "product_id": item.product.id
+            // ])
+
             CartManager.shared.removeItem(at: indexPath.row)
         }
     }

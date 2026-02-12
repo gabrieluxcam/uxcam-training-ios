@@ -64,6 +64,15 @@ class SplashViewController: UIViewController {
         setupLayout()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // WHY HERE: viewWillAppear is called every time the screen becomes visible, not just once
+    // like viewDidLoad. This ensures UXCam captures every visit, including returns via nav stack.
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("Splash")
+    // }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         runAnimationSequence()

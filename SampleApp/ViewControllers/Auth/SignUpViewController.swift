@@ -66,12 +66,24 @@ class SignUpViewController: UIViewController {
         setupNavigation()
         setupLayout()
 
+        // MARK: - UXCam Sensitive Data Occlusion
+        // TODO: Occlude password fields — both password and confirmation
+        // UXCam.occludeSensitiveView(passwordField)
+        // UXCam.occludeSensitiveView(confirmPasswordField)
+
         // Prepare elements for entrance animation
         for element in animatableElements {
             element.alpha = 0
             element.transform = CGAffineTransform(translationX: 0, y: 20)
         }
     }
+
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("SignUp")
+    // }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -159,6 +171,18 @@ class SignUpViewController: UIViewController {
 
         UserDefaults.standard.set(true, forKey: "isLoggedIn")
         print("User signed up")
+
+        // MARK: - UXCam User Identity
+        // TODO: Set user identity after successful sign-up
+        // UXCam.setUserIdentity(email)
+        // TODO: Set user properties — mark as new account for cohort analysis
+        // UXCam.setUserProperty("signup_method", value: "email")
+        // UXCam.setUserProperty("account_type", value: "new")
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log sign-up event
+        // UXCam.logEvent("sign_up", withProperties: ["method": "email"])
+
         onSignUpSuccess?()
         dismiss(animated: true)
     }

@@ -16,6 +16,13 @@ class HomeViewController: UIViewController {
         setupCollectionView()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("Home")
+    // }
+
     private func setupCollectionView() {
         let layout = UICollectionViewFlowLayout()
         layout.sectionInset = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
@@ -62,6 +69,15 @@ extension HomeViewController: UICollectionViewDelegate {
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let product = products[indexPath.item]
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log product viewed event with product details
+        // UXCam.logEvent("product_viewed", withProperties: [
+        //     "product_name": product.name,
+        //     "product_id": product.id,
+        //     "product_price": product.price
+        // ])
+
         let detailVC = ProductDetailViewController(product: product)
         navigationController?.pushViewController(detailVC, animated: true)
     }

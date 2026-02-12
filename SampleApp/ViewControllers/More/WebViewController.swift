@@ -26,6 +26,13 @@ class WebViewController: UIViewController, WKNavigationDelegate {
         loadWebsite()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("WebView")
+    // }
+
     // MARK: - Layout
 
     private func setupLayout() {
@@ -67,6 +74,11 @@ class WebViewController: UIViewController, WKNavigationDelegate {
 
     @objc private func shareTapped() {
         guard let url = webView.url else { return }
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log share action with the current URL
+        // UXCam.logEvent("share_tapped", withProperties: ["url": url.absoluteString])
+
         let activityVC = UIActivityViewController(activityItems: [url], applicationActivities: nil)
         present(activityVC, animated: true)
     }
@@ -80,6 +92,12 @@ class WebViewController: UIViewController, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        // MARK: - UXCam Screen Tagging
+        // TODO: Optionally update screen name with the page title after load
+        // if let pageTitle = webView.title, !pageTitle.isEmpty {
+        //     UXCam.tagScreenName("WebView - \(pageTitle)")
+        // }
+
         UIView.animate(withDuration: 0.2, animations: {
             self.spinnerView.alpha = 0
         }, completion: { _ in

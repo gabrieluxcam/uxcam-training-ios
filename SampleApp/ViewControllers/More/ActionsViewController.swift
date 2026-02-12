@@ -47,6 +47,13 @@ class ActionsViewController: UIViewController {
         setupLayout()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("CustomActions")
+    // }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // Stagger button entrance
@@ -117,6 +124,17 @@ class ActionsViewController: UIViewController {
     @objc private func buttonTapped(_ sender: UIButton) {
         guard let title = sender.currentTitle else { return }
         print("Action triggered: \(title)")
+
+        // MARK: - UXCam Custom Event
+        // WHY HERE: Convert button title to snake_case for consistent event naming.
+        // e.g., "Subscribe to Newsletter" → "subscribe_to_newsletter"
+        // This lets you add new buttons without writing new event code.
+        // TODO: Log dynamic event from button title
+        // let eventName = title
+        //     .lowercased()
+        //     .replacingOccurrences(of: " ", with: "_")
+        // UXCam.logEvent(eventName)
+
         showToast(message: "\(title) triggered")
     }
 

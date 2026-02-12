@@ -51,6 +51,13 @@ class MoreViewController: UIViewController {
         setupLayout()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add screen tagging
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("More")
+    // }
+
     // MARK: - Layout
 
     private func setupLayout() {
@@ -76,6 +83,10 @@ class MoreViewController: UIViewController {
     }
 
     private func handleSignOut() {
+        // MARK: - UXCam Custom Event
+        // TODO: Log sign-out event before clearing user state
+        // UXCam.logEvent("sign_out")
+
         UserDefaults.standard.set(false, forKey: "isLoggedIn")
         print("User signed out")
         let loginVC = LoginViewController()
@@ -133,18 +144,42 @@ extension MoreViewController: UITableViewDelegate {
 
         switch (indexPath.section, indexPath.row) {
         case (0, 0):
+            // MARK: - UXCam Custom Event
+            // TODO: Log navigation event
+            // UXCam.logEvent("visit_uxcam_website_tapped")
+
             let webVC = WebViewController()
             navigationController?.pushViewController(webVC, animated: true)
         case (0, 1):
+            // MARK: - UXCam Custom Event
+            // TODO: Log navigation event
+            // UXCam.logEvent("custom_actions_tapped")
+
             let actionsVC = ActionsViewController()
             navigationController?.pushViewController(actionsVC, animated: true)
         case (1, 0):
+            // MARK: - UXCam Custom Event
+            // TODO: Log navigation event
+            // UXCam.logEvent("profile_tapped")
+
             showComingSoonAlert(feature: "Profile")
         case (1, 1):
+            // MARK: - UXCam Custom Event
+            // TODO: Log navigation event
+            // UXCam.logEvent("order_history_tapped")
+
             showComingSoonAlert(feature: "Order history")
         case (1, 2):
+            // MARK: - UXCam Custom Event
+            // TODO: Log navigation event
+            // UXCam.logEvent("settings_tapped")
+
             showComingSoonAlert(feature: "Settings")
         case (2, 0):
+            // MARK: - UXCam Custom Event
+            // TODO: Log sign-out tap (distinct from actual sign_out event)
+            // UXCam.logEvent("sign_out_tapped")
+
             handleSignOut()
         default:
             break

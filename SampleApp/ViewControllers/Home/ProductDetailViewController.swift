@@ -31,6 +31,13 @@ class ProductDetailViewController: UIViewController {
         setupContent()
     }
 
+    // MARK: - UXCam Screen Tagging
+    // TODO: Add dynamic screen tagging with product name
+    // override func viewWillAppear(_ animated: Bool) {
+    //     super.viewWillAppear(animated)
+    //     UXCam.tagScreenName("ProductDetail - \(product.name)")
+    // }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // Stagger fade-in only on unmatched views (Hero handles matched elements)
@@ -331,6 +338,13 @@ class ProductDetailViewController: UIViewController {
         if quantity > 1 {
             quantity -= 1
             updateQuantityLabel()
+
+            // MARK: - UXCam Custom Event
+            // TODO: Log quantity change event
+            // UXCam.logEvent("quantity_changed", withProperties: [
+            //     "product_name": product.name,
+            //     "new_quantity": quantity
+            // ])
         }
     }
 
@@ -338,12 +352,28 @@ class ProductDetailViewController: UIViewController {
         if quantity < 10 {
             quantity += 1
             updateQuantityLabel()
+
+            // MARK: - UXCam Custom Event
+            // TODO: Log quantity change event
+            // UXCam.logEvent("quantity_changed", withProperties: [
+            //     "product_name": product.name,
+            //     "new_quantity": quantity
+            // ])
         }
     }
 
     @objc private func addToCartTapped() {
         CartManager.shared.addItem(product, quantity: quantity)
         print("Added to cart: \(product.name) x\(quantity)")
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log add to cart event with product and quantity details
+        // UXCam.logEvent("add_to_cart", withProperties: [
+        //     "product_name": product.name,
+        //     "product_id": product.id,
+        //     "quantity": quantity,
+        //     "total": product.price * Double(quantity)
+        // ])
 
         // Bounce the button + show toast
         addToCartButton.animateBounce(scale: 1.05)
@@ -353,6 +383,14 @@ class ProductDetailViewController: UIViewController {
     @objc private func buyNowTapped() {
         CartManager.shared.addItem(product, quantity: quantity)
         print("Buy now: \(product.name) x\(quantity)")
+
+        // MARK: - UXCam Custom Event
+        // TODO: Log buy now event — distinct from add_to_cart to track intent
+        // UXCam.logEvent("buy_now", withProperties: [
+        //     "product_name": product.name,
+        //     "product_id": product.id,
+        //     "quantity": quantity
+        // ])
         // Switch to cart tab and push checkout
         if let tabBar = self.tabBarController {
             tabBar.selectedIndex = 1
