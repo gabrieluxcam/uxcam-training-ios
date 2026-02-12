@@ -1,52 +1,108 @@
-//
-//  SceneDelegate.swift
-//  SampleApp
-//
-//  Created by Gabriel Madera on 11/2/26.
-//
-
 import UIKit
+import Hero
 
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate, UITabBarControllerDelegate {
 
-  var window: UIWindow?
+    var window: UIWindow?
 
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = (scene as? UIWindowScene) else { return }
 
-  func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-    // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-    // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-    // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-    guard let _ = (scene as? UIWindowScene) else { return }
-  }
+        let window = UIWindow(windowScene: windowScene)
+        self.window = window
 
-  func sceneDidDisconnect(_ scene: UIScene) {
-    // Called as the scene is being released by the system.
-    // This occurs shortly after the scene enters the background, or when its session is discarded.
-    // Release any resources associated with this scene that can be re-created the next time the scene connects.
-    // The scene may re-connect later, as its session was not necessarily discarded (see `application:didDiscardSceneSessions` instead).
-  }
+        // Always show splash screen first
+        let splashVC = SplashViewController()
+        splashVC.onComplete = { [weak self] in
+            self?.transitionToApp()
+        }
+        window.rootViewController = splashVC
 
-  func sceneDidBecomeActive(_ scene: UIScene) {
-    // Called when the scene has moved from an inactive state to an active state.
-    // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
-  }
+        window.makeKeyAndVisible()
+    }
 
-  func sceneWillResignActive(_ scene: UIScene) {
-    // Called when the scene will move from an active state to an inactive state.
-    // This may occur due to temporary interruptions (ex. an incoming phone call).
-  }
+    // MARK: - App Routing
 
-  func sceneWillEnterForeground(_ scene: UIScene) {
-    // Called as the scene transitions from the background to the foreground.
-    // Use this method to undo the changes made on entering the background.
-  }
+    private func transitionToApp() {
+        guard let window = window else { return }
 
-  func sceneDidEnterBackground(_ scene: UIScene) {
-    // Called as the scene transitions from the foreground to the background.
-    // Use this method to save data, release shared resources, and store enough scene-specific state information
-    // to restore the scene back to its current state.
-  }
+        let isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
 
+        let destination: UIViewController
+        if isLoggedIn {
+            destination = createTabBarController()
+        } else {
+            let loginVC = LoginViewController()
+            loginVC.onLoginSuccess = { [weak self] in
+                self?.switchToMainApp()
+            }
+            destination = loginVC
+        }
 
+        window.rootViewController = destination
+        UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: nil)
+    }
+
+    // MARK: - Tab Bar
+
+    func createTabBarController() -> UITabBarController {
+        let homeNav = UINavigationController(rootViewController: HomeViewController())
+        homeNav.tabBarItem = UITabBarItem(title: "Home", image: UIImage(systemName: "house.fill"), tag: 0)
+
+        let cartNav = UINavigationController(rootViewController: CartViewController())
+        cartNav.tabBarItem = UITabBarItem(title: "Cart", image: UIImage(systemName: "cart.fill"), tag: 1)
+
+        let componentsNav = UINavigationController(rootViewController: ComponentsViewController())
+        componentsNav.tabBarItem = UITabBarItem(title: "Components", image: UIImage(systemName: "square.grid.2x2.fill"), tag: 2)
+
+        let moreNav = UINavigationController(rootViewController: MoreViewController())
+        moreNav.tabBarItem = UITabBarItem(title: "More", image: UIImage(systemName: "ellipsis.circle.fill"), tag: 3)
+
+        // Enable Hero transitions on each navigation controller
+        homeNav.hero.isEnabled = true
+        homeNav.hero.navigationAnimationType = .fade
+        cartNav.hero.isEnabled = true
+        cartNav.hero.navigationAnimationType = .fade
+        componentsNav.hero.isEnabled = true
+        componentsNav.hero.navigationAnimationType = .fade
+        moreNav.hero.isEnabled = true
+        moreNav.hero.navigationAnimationType = .fade
+
+        let tabBar = UITabBarController()
+        tabBar.viewControllers = [homeNav, cartNav, componentsNav, moreNav]
+        tabBar.tabBar.tintColor = .brandBlue
+        tabBar.tabBar.unselectedItemTintColor = .brandPlaceholder
+        tabBar.tabBar.backgroundColor = .white
+        tabBar.delegate = self
+
+        return tabBar
+    }
+
+    func switchToMainApp() {
+        guard let window = window else { return }
+        let tabBar = createTabBarController()
+        window.rootViewController = tabBar
+        UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: nil)
+    }
+
+    // MARK: - UITabBarControllerDelegate (Tab Bounce)
+
+    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        guard let tabBarItems = tabBarController.tabBar.items,
+              let selectedIndex = tabBarItems.firstIndex(of: viewController.tabBarItem) else { return }
+
+        // Find the tab bar button views (they are subviews of the tab bar, sorted by frame.x)
+        let tabBarButtons = tabBarController.tabBar.subviews
+            .filter { String(describing: type(of: $0)).contains("TabBarButton") }
+            .sorted { $0.frame.origin.x < $1.frame.origin.x }
+
+        guard selectedIndex < tabBarButtons.count else { return }
+
+        // Find the image view inside the tab bar button
+        if let imageView = tabBarButtons[selectedIndex].subviews.compactMap({ $0 as? UIImageView }).first {
+            imageView.animateBounce(scale: 1.15)
+        } else {
+            tabBarButtons[selectedIndex].animateBounce(scale: 1.15)
+        }
+    }
 }
-
